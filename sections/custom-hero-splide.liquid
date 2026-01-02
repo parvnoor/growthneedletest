@@ -1,0 +1,241 @@
+<section
+  class="ch-hero"
+  data-section-id="{{ section.id }}"
+  style="--ch-bg: url({% if section.settings.background_image != blank %}{{ section.settings.background_image | image_url: width: 2400 }}{% else %}{{ section.settings.background_image_fallback }}{% endif %});"
+>
+  <div class="ch-hero__inner">
+    <div class="ch-hero__top">
+      <div class="ch-hero__left">
+        <h1 class="ch-hero__heading">{{ section.settings.heading }}</h1>
+
+        <p class="ch-hero__blurb">{{ section.settings.blurb }}</p>
+
+        {% if section.settings.button_text != blank %}
+          <div class="ch-hero__cta">
+            <a
+              class="ch-hero__button"
+              href="{{ section.settings.button_link }}"
+              aria-label="{{ section.settings.button_text | escape }}"
+            >
+              {{ section.settings.button_text }}
+            </a>
+          </div>
+        {% endif %}
+
+        {% if section.settings.subline != blank %}
+          <p class="ch-hero__subline">{{ section.settings.subline }}</p>
+        {% endif %}
+      </div>
+
+      <div class="ch-hero__right">
+        {% assign hero_img = section.settings.image %}
+        {% if hero_img != blank %}
+          <img
+            class="ch-hero__image"
+            src="{{ hero_img | image_url: width: 1400 }}"
+            srcset="
+              {{ hero_img | image_url: width: 600 }} 600w,
+              {{ hero_img | image_url: width: 900 }} 900w,
+              {{ hero_img | image_url: width: 1200 }} 1200w,
+              {{ hero_img | image_url: width: 1400 }} 1400w
+            "
+            sizes="(max-width: 989px) 100vw, 540px"
+            width="{{ hero_img.width }}"
+            height="{{ hero_img.height }}"
+            loading="lazy"
+            alt="{% if section.settings.image_alt != blank %}{{ section.settings.image_alt | escape }}{% else %}{{ hero_img.alt | escape }}{% endif %}"
+          >
+        {% else %}
+          <img
+            class="ch-hero__image"
+            src="{{ section.settings.image_fallback }}"
+            loading="lazy"
+            alt="{{ section.settings.image_alt | default: 'Hero image' | escape }}"
+          >
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="ch-hero__divider" aria-hidden="true"></div>
+
+    <div class="ch-hero__sliderWrap">
+      <div
+        class="splide ch-splide"
+        id="Splide-{{ section.id }}"
+        data-section-id="{{ section.id }}"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Testimonials"
+      >
+        <div class="splide__track">
+          <ul class="splide__list">
+            {% for block in section.blocks %}
+              <li class="splide__slide" {{ block.shopify_attributes }}>
+                <div class="ch-review">
+                  <p class="ch-review__text">“{{ block.settings.review_text }}”</p>
+
+                  <div class="ch-review__meta" aria-label="Review details">
+                    <div class="ch-review__stars" aria-hidden="true">
+                      {% for i in (1..5) %}
+                        <span class="ch-review__star">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="13" viewBox="0 0 14 13" fill="none" focusable="false" aria-hidden="true">
+                            <path d="M6.65741 0L8.22901 4.83688H13.3148L9.20031 7.82624L10.7719 12.6631L6.65741 9.67376L2.54291 12.6631L4.11451 7.82624L1.38283e-05 4.83688H5.08581L6.65741 0Z" fill="black" fill-opacity="0.8"/>
+                          </svg>
+                        </span>
+                      {% endfor %}
+                    </div>
+
+                    <span class="ch-review__sep" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="8" height="7" viewBox="0 0 8 7" fill="none" focusable="false" aria-hidden="true">
+                        <path d="M8 5.255V1.77641C7.04201 2.35992 5.93132 2.72257 4.7707 2.8308C4.9023 1.81111 5.32695 0.837217 6.00501 0H2.02991C2.6967 0.838344 3.11111 1.81032 3.23478 2.82599C2.06957 2.71081 0.956695 2.3392 0 1.74582V5.22447C0.95799 4.64096 2.06868 4.27832 3.2293 4.17009C3.09754 5.18947 2.6729 6.16304 1.99499 7H5.97009C5.30344 6.16189 4.88905 5.19022 4.76522 4.17483C5.93043 4.29001 7.04331 4.66162 8 5.255Z" fill="#9333EA"/>
+                      </svg>
+                    </span>
+
+                    <span class="ch-review__name">{{ block.settings.review_name }}</span>
+
+                    <span class="ch-review__sep" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="8" height="7" viewBox="0 0 8 7" fill="none" focusable="false" aria-hidden="true">
+                        <path d="M8 5.255V1.77641C7.04201 2.35992 5.93132 2.72257 4.7707 2.8308C4.9023 1.81111 5.32695 0.837217 6.00501 0H2.02991C2.6967 0.838344 3.11111 1.81032 3.23478 2.82599C2.06957 2.71081 0.956695 2.3392 0 1.74582V5.22447C0.95799 4.64096 2.06868 4.27832 3.2293 4.17009C3.09754 5.18947 2.6729 6.16304 1.99499 7H5.97009C5.30344 6.16189 4.88905 5.19022 4.76522 4.17483C5.93043 4.29001 7.04331 4.66162 8 5.255Z" fill="#9333EA"/>
+                      </svg>
+                    </span>
+
+                    <time class="ch-review__date" datetime="{{ block.settings.review_date | escape }}">
+                      {{ block.settings.review_date }}
+                    </time>
+                  </div>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <button
+          class="ch-splide__next"
+          type="button"
+          aria-controls="Splide-{{ section.id }}"
+          aria-label="Next testimonial"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 11 11" fill="none" focusable="false" aria-hidden="true">
+            <path d="M5.42773 0.5C5.44249 0.500128 5.44915 0.502631 5.45215 0.503906C5.45549 0.505333 5.46583 0.510027 5.48242 0.526367L10.1123 5.15625V5.15723C10.1298 5.17491 10.1369 5.18533 10.1387 5.18848V5.18945C10.14 5.1927 10.1416 5.19772 10.1416 5.20801C10.1416 5.21796 10.1406 5.22221 10.1396 5.22461L10.1387 5.22559C10.137 5.22859 10.131 5.23872 10.1152 5.25488L5.47949 9.88672C5.4602 9.9058 5.44799 9.91146 5.44434 9.91309C5.44194 9.91412 5.43769 9.91602 5.42773 9.91602C5.42255 9.916 5.41987 9.91522 5.41895 9.91504H5.41699L5.38965 9.89258L5.38477 9.8877C5.3683 9.87114 5.36392 9.86185 5.36328 9.86035C5.36283 9.85931 5.36133 9.85531 5.36133 9.84375C5.36133 9.83204 5.36291 9.82801 5.36328 9.82715L5.38477 9.7998L9.91016 5.27441H0.567383C0.542799 5.27437 0.53202 5.27059 0.529297 5.26953L0.515625 5.25977L0.504883 5.24609C0.503975 5.24381 0.500001 5.23269 0.5 5.20703C0.5 5.18137 0.503974 5.17025 0.504883 5.16797L0.515625 5.1543C0.523519 5.14641 0.527735 5.14515 0.529297 5.14453C0.53201 5.14348 0.542782 5.13969 0.567383 5.13965H9.91016L9.05664 4.28516L5.38867 0.618164C5.37223 0.601721 5.3674 0.591628 5.36621 0.588867C5.36517 0.586416 5.36342 0.580442 5.36328 0.566406C5.36321 0.559523 5.36387 0.554916 5.36426 0.552734C5.36464 0.550739 5.36482 0.548847 5.36523 0.547852C5.36605 0.545972 5.37003 0.537293 5.38477 0.522461L5.38574 0.521484C5.40149 0.505682 5.41042 0.502255 5.41113 0.501953C5.41195 0.501625 5.41336 0.501298 5.41504 0.500977C5.41711 0.500606 5.42114 0.499958 5.42773 0.5Z" fill="black" stroke="black"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <style>
+    @media (max-width: 968px) {
+        .ch-hero {
+            background-image: url('{{ section.settings.background_image_mobile | image_url: width: 2400 }}');
+        }
+    }
+</style>
+
+  {% schema %}
+  {
+    "name": "Custom Hero + Splide",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "background_image",
+        "label": "Background image"
+      },
+      {
+        "type": "image_picker",
+        "id": "background_image_mobile",
+        "label": "Background image Mobile"
+      },
+      {
+        "type": "text",
+        "id": "background_image_fallback",
+        "label": "Background image fallback URL",
+        "default": "https://cdn.shopify.com/s/files/1/0983/5331/6182/files/Desktop_Hero.png?v=1767363583"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Lorem ipsum dolor sit amet"
+      },
+      {
+        "type": "text",
+        "id": "blurb",
+        "label": "Blurb",
+        "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut."
+      },
+      {
+        "type": "text",
+        "id": "button_text",
+        "label": "Button text",
+        "default": "Shop Now"
+      },
+      {
+        "type": "url",
+        "id": "button_link",
+        "label": "Button link"
+      },
+      {
+        "type": "text",
+        "id": "subline",
+        "label": "Subline",
+        "default": "Over 100,000+ Happy Customers"
+      },
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Right image"
+      },
+      {
+        "type": "text",
+        "id": "image_fallback",
+        "label": "Right image fallback URL",
+        "default": "https://cdn.shopify.com/s/files/1/0983/5331/6182/files/268f28a7ca7ff53a8a4b804834821e3663c7521c.png?v=1767362862"
+      },
+      {
+        "type": "text",
+        "id": "image_alt",
+        "label": "Right image alt text",
+        "default": "Mountain landscape"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "review",
+        "name": "Review",
+        "settings": [
+          {
+            "type": "text",
+            "id": "review_text",
+            "label": "Review text",
+            "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor"
+          },
+          {
+            "type": "text",
+            "id": "review_name",
+            "label": "Name",
+            "default": "Lore m ipsum"
+          },
+          {
+            "type": "text",
+            "id": "review_date",
+            "label": "Date",
+            "default": "22/09/1996"
+          }
+        ]
+      }
+    ],
+    "max_blocks": 12,
+    "presets": [
+      {
+        "name": "Custom Hero + Splide",
+        "blocks": [
+          { "type": "review" },
+          { "type": "review" },
+          { "type": "review" },
+          { "type": "review" },
+          { "type": "review" }
+        ]
+      }
+    ]
+  }
+  {% endschema %}
+</section>
